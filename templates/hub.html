@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Pilih Fitur · Dashboard BSN{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-in">
+    <h1>Pilih fitur dashboard</h1>
+    <p>Satu pintu untuk semua monitoring dan perhitungan reward. Pilih fitur yang ingin dibuka.</p>
+  </div>
+</section>
+<main class="wrap">
+  <div class="feature-grid">
+    {% for f in features %}
+    <a class="feature {{ 'ready' if f.ready else 'soon' }}" href="{{ url_for('aktivasi') if f.slug == 'aktivasi' else url_for('reward_merchant') if f.slug == 'reward-merchant' else url_for('soon', slug=f.slug) }}">
+      <span class="feature-icon">{{ loop.index }}</span>
+      <h2>{{ f.title }}</h2>
+      <p>{{ f.desc }}</p>
+      <span class="feature-status">{{ 'Buka dashboard' if f.ready else 'Segera hadir' }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ f.title }} · Dashboard BSN{% endblock %}
+{% block content %}
+<main class="wrap narrow">
+  <a class="back" href="{{ url_for('hub') }}">‹ Semua fitur</a>
+  <div class="card center">
+    <h1>{{ f.title }}</h1>
+    <p class="muted">{{ f.desc }}</p>
+    <p>Fitur ini belum dibuat. Tambahkan route dan template baru, lalu ubah <code>ready</code> menjadi <code>True</code> di <code>app.py</code>.</p>
+  </div>
+</main>
+{% endblock %}

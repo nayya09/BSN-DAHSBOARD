@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Reward Merchant · Dashboard BSN{% endblock %}
+{% block topright %}<a class="btn ghost light" href="{{ url_for('hub') }}">Semua fitur</a>{% endblock %}
+{% block content %}
+<main class="wrap">
+  <a class="back" href="{{ url_for('hub') }}">‹ Semua fitur</a>
+  <div class="page-head">
+    <div>
+      <h1>Reward Merchant</h1>
+      <p class="muted">Perhitungan reward berdasarkan amount transaksi dan saldo mengendap merchant.</p>
+    </div>
+    {% if is_admin %}<a id="btnExportMerchant" class="btn gold" href="/api/reward-merchant/export" hidden>Unduh Excel</a>{% endif %}
+  </div>
+
+  <p id="merchantDataStatus" class="note" role="status" hidden></p>
+  {% if is_admin %}
+  <section class="card upload" id="merchantDrop">
+    <div>
+      <h2>Upload data merchant</h2>
+      <p class="muted">Format Excel .xlsx. Header dapat berada di atas tabel dan akan dideteksi otomatis.</p>
+      <p id="merchantMsg" class="msg" role="status"></p>
+    </div>
+    <label class="btn teal" for="merchantFile">Pilih file</label>
+    <input type="file" id="merchantFile" accept=".xlsx,.xls" hidden>
+  </section>
+  {% else %}
+  <p class="note">Mode viewer: data terbaru yang tersimpan akan ditampilkan. Hubungi admin jika perlu mengganti data.</p>
+  {% endif %}
+
+  <div id="merchantResult" hidden>
+    <section class="reward-band">
+      <div>
+        <span>Reward yang diberikan</span>
+        <strong id="merchantReward">Rp 0</strong>
+      </div>
+      <div class="rb-side">
+        <b id="merchantEligible">0</b> merchant dapat reward dari <b id="merchantTotal">0</b> merchant
+        <small id="merchantPotential">Potensi reward Rp 0</small>
+      </div>
+    </section>
+
+    <section class="kpis" id="merchantKpis"></section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="merchant-ringkasan">Ringkasan</button>
+      <button class="tab" data-tab="merchant-cabang">Per Cabang</button>
+      <button class="tab" data-tab="merchant-detail">Detail Merchant</button>
+    </nav>
+
+    <section class="pane on" id="pane-merchant-ringkasan">
+      <div class="grid2">
+        <div class="card"><h3>10 merchant transaksi terbesar</h3><div class="chart"><canvas id="merchantTop"></canvas></div></div>
+        <div class="card"><h3>Tier reward</h3><div id="merchantTier"></div></div>
+      </div>
+    </section>
+    <section class="pane" id="pane-merchant-cabang">
+      <div class="card"><div id="merchantCabangTable"></div></div>
+    </section>
+    <section class="pane" id="pane-merchant-detail">
+      <div class="card"><div id="merchantDetailTable"></div></div>
+    </section>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/reward_merchant.js') }}"></script>
+{% endblock %}

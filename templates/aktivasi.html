@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Rekap Aktivasi ETB Bale Syariah · Dashboard BSN{% endblock %}
+{% block topright %}<a class="btn ghost light" href="{{ url_for('hub') }}">Semua fitur</a>{% endblock %}
+{% block content %}
+<main class="wrap">
+  <a class="back" href="{{ url_for('hub') }}">‹ Semua fitur</a>
+  <div class="page-head">
+    <div>
+      <h1>Rekap Aktivasi ETB Bale Syariah</h1>
+      <p class="muted">CIF dibuka sampai {{ cfg.CIF_OPEN_MAX.strftime('%d %b %Y') }} · Reward Rp {{ '{:,}'.format(cfg.REWARD_PER_CIF).replace(',', '.') }} per CIF valid</p>
+    </div>
+    {% if is_admin %}<a id="btnExport" class="btn gold" href="/api/aktivasi/export" hidden>Unduh Excel</a>{% endif %}
+  </div>
+
+  <p id="dataStatus" class="note" role="status" hidden></p>
+  {% if is_admin %}
+  <section class="card upload" id="drop">
+    <div>
+      <h2>Upload hasil Google Form</h2>
+      <p class="muted">Format .xlsx atau .csv. CIF akan dicocokkan otomatis ke sumber data CIF.</p>
+      <p id="msg" class="msg" role="status"></p>
+    </div>
+    <label class="btn teal" for="file" id="pick">Pilih file</label>
+    <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
+  </section>
+  {% else %}
+  <p class="note">Mode viewer: data terbaru yang tersimpan akan ditampilkan. Hubungi admin jika perlu mengganti data.</p>
+  {% endif %}
+
+  <div id="result" hidden>
+    <section class="reward-band">
+      <div>
+        <span>Estimasi total reward</span>
+        <strong id="kReward">Rp 0</strong>
+      </div>
+      <div class="rb-side">
+        <b id="kEligible">0</b> pegawai eligible dari <b id="kPeserta">0</b> peserta
+        <small>Rp <span id="kPer">0</span> per CIF valid</small>
+      </div>
+    </section>
+
+    <section class="kpis" id="kpis"></section>
+    <p class="note" id="mapNote"></p>
+    <p class="note warn" id="clusterWarn" hidden>Sebagian cabang belum punya cluster. Isi <code>data/master_cabang.csv</code> agar validasi prioritas dan target akurat.</p>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="ringkasan">Ringkasan</button>
+      <button class="tab" data-tab="pegawai">Pegawai</button>
+      <button class="tab" data-tab="cabang">Cabang</button>
+      <button class="tab" data-tab="detail">Detail CIF</button>
+    </nav>
+
+    <section class="pane on" id="pane-ringkasan">
+      <div class="grid2">
+        <div class="card"><h3>Status CIF</h3><div class="chart"><canvas id="cStatus"></canvas></div></div>
+        <div class="card"><h3>Aktivasi valid per cluster</h3><div class="chart"><canvas id="cCluster"></canvas></div></div>
+        <div class="card"><h3>Distribusi prioritas</h3><div class="chart"><canvas id="cPrio"></canvas></div></div>
+        <div class="card"><h3>10 cabang teratas (aktivasi valid)</h3><div class="chart"><canvas id="cCabang"></canvas></div></div>
+      </div>
+      <div class="card"><h3>Top 1 pegawai per cabang</h3><div id="tTop"></div></div>
+    </section>
+    <section class="pane" id="pane-pegawai"><div class="card"><div id="tPegawai"></div></div></section>
+    <section class="pane" id="pane-cabang"><div class="card"><div id="tCabang"></div></div></section>
+    <section class="pane" id="pane-detail"><div class="card"><div id="tDetail"></div></div></section>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/aktivasi.js') }}"></script>
+{% endblock %}
