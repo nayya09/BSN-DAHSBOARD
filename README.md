@@ -15,13 +15,3 @@
 
 Jika sumber CIF diganti, ulangi langkah 4 lalu restart app.
 
-## Deploy online di Render
-1. Pastikan semua data yang ikut di-deploy memang boleh dilihat oleh siapa pun. Dashboard viewer dan endpoint QRIS saat ini tidak memerlukan login.
-2. Buat repository GitHub private untuk project ini, lalu push file project dan data yang dibutuhkan aplikasi.
-3. Di Render, pilih **New + > Web Service**, hubungkan repository tersebut, lalu atur:
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `gunicorn app:app`
-4. Tambahkan environment variables `BSN_ADMIN_PASSWORD` (password admin yang kuat) dan `FLASK_SECRET_KEY` (nilai acak yang panjang) di pengaturan service Render. Jangan simpan nilainya di repository.
-5. Deploy service. Render akan memberi URL HTTPS untuk dibagikan.
-
-Catatan: penyimpanan lokal `instance/uploads/` pada hosting tanpa persistent disk bisa hilang saat service di-redeploy atau dimulai ulang. Gunakan persistent storage sebelum mengandalkan upload untuk menyimpan data secara permanen.
